@@ -1,0 +1,18 @@
+{
+  "bookuicustomnpcsdictionary.page.dictionary": "Бестиарий",
+  "bookuicustomnpcsdictionary.back": "Назад к списку",
+  "bookuicustomnpcsdictionary.entry": "Запись",
+  "bookuicustomnpcsdictionary.drops": "Добыча",
+  "bookuicustomnpcsdictionary.loading": "Загрузка...",
+  "bookuicustomnpcsdictionary.empty": "NPC не найдены",
+  "bookuicustomnpcsdictionary.not_found": "Ничего не найдено",
+  "bookuicustomnpcsdictionary.entry.unknown": "Неизвестное существо",
+  "bookuicustomnpcsdictionary.entry.unknown.hint": "Убейте этого NPC, чтобы открыть запись",
+  "bookuicustomnpcsdictionary.entry.open": "Нажмите, чтобы открыть",
+  "bookuicustomnpcsdictionary.drop.chance": "Шанс выпадения: %s%%",
+  "bookuicustomnpcsdictionary.drop.unknown": "Неизвестный предмет",
+  "bookuicustomnpcsdictionary.drop.unknown.hint": "Получите этот предмет с NPC, чтобы открыть его",
+  "bookuicustomnpcsdictionary.message.prefix": "[Словарь]",
+  "bookuicustomnpcsdictionary.message.npc_unlocked": "NPC открыт: %s",
+  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s — открыт предмет: %s"
+}

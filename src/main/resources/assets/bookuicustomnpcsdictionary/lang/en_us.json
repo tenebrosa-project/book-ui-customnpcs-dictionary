@@ -1,0 +1,18 @@
+{
+  "bookuicustomnpcsdictionary.page.dictionary": "Bestiary",
+  "bookuicustomnpcsdictionary.back": "Back to list",
+  "bookuicustomnpcsdictionary.entry": "Entry",
+  "bookuicustomnpcsdictionary.drops": "Drops",
+  "bookuicustomnpcsdictionary.loading": "Loading...",
+  "bookuicustomnpcsdictionary.empty": "No NPCs found",
+  "bookuicustomnpcsdictionary.not_found": "Nothing matches your search",
+  "bookuicustomnpcsdictionary.entry.unknown": "Unknown creature",
+  "bookuicustomnpcsdictionary.entry.unknown.hint": "Kill this NPC to unlock its entry",
+  "bookuicustomnpcsdictionary.entry.open": "Click to open",
+  "bookuicustomnpcsdictionary.drop.chance": "Drop chance: %s%%",
+  "bookuicustomnpcsdictionary.drop.unknown": "Unknown drop",
+  "bookuicustomnpcsdictionary.drop.unknown.hint": "Obtain this item from the NPC to reveal it",
+  "bookuicustomnpcsdictionary.message.prefix": "[Bestiary]",
+  "bookuicustomnpcsdictionary.message.npc_unlocked": "NPC unlocked: %s",
+  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s drop unlocked: %s"
+}
