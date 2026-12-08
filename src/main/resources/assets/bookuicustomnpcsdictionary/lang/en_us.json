@@ -14,5 +14,18 @@
   "bookuicustomnpcsdictionary.drop.unknown.hint": "Obtain this item from the NPC to reveal it",
   "bookuicustomnpcsdictionary.message.prefix": "[Bestiary]",
   "bookuicustomnpcsdictionary.message.npc_unlocked": "NPC unlocked: %s",
-  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s drop unlocked: %s"
+  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s drop unlocked: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note": "Dictionary Note",
+  "item.bookuicustomnpcsdictionary.dictionary_note.empty": "Not bound to an NPC yet",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bind_hint": "Creative OP: right-click an NPC to bind it",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bound": "NPC: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.use_hint": "Shift + right-click: unlock this NPC and its drops",
+  "bookuicustomnpcsdictionary.message.note_not_found": "No saved clone found for %s",
+  "bookuicustomnpcsdictionary.message.note_bound": "Dictionary note bound to %s",
+  "bookuicustomnpcsdictionary.message.note_unlocked": "Bestiary unlocked from note: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.desc": "Bestiary note: reveals an NPC and its drops.",
+  "item.bookuicustomnpcsdictionary.dictionary_note.after_bind": "Then Shift + right-click to read it",
+  "item.bookuicustomnpcsdictionary.dictionary_note.any_player": "Any player can read a bound note",
+  "item.bookuicustomnpcsdictionary.dictionary_note.advanced": "Saved clone: tab %s, %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bound_name": "Note: %s"
 }

@@ -1,4 +1,6 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.server;
+
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;

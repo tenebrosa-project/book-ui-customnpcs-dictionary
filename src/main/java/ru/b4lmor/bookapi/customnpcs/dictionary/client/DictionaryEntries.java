@@ -70,7 +70,8 @@ public final class DictionaryEntries {
                 entries.add(new Entry(tab, summary));
             }
         }
-        entries.sort(Comparator.comparingInt(Entry::tab)
+        entries.sort(Comparator.comparing((Entry entry) -> !entry.known())
+                .thenComparingInt(Entry::tab)
                 .thenComparing(entry -> entry.summary().name(), String.CASE_INSENSITIVE_ORDER));
         return entries;
     }

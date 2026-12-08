@@ -1,4 +1,6 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.server;
+
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;

@@ -123,13 +123,13 @@ configurations {
 dependencies {
     // Book UI API and the CustomNPCs Saved NPC Sync addon are both required at compile time and
     // runtime. They are shipped as local jars during development.
-    implementation files('libs/bookuiapi-1.0.1-1.21.1.jar')
+    implementation files('libs/bookuiapi-1.0.2-1.21.1.jar')
     implementation files('libs/customnpcssavednpcsync-1.0.0-1.21.1.jar')
 
     // CustomNPCs is only needed to compile against its API and to run the dev client/server.
     compileOnly files('libs/CustomNPCs-Unofficial-NeoForge-1.21.1.20251230.jar')
     localRuntime files('libs/CustomNPCs-Unofficial-NeoForge-1.21.1.20251230.jar')
-    localRuntime files('libs/bookuiapi-1.0.1-1.21.1.jar')
+    localRuntime files('libs/bookuiapi-1.0.2-1.21.1.jar')
     localRuntime files('libs/customnpcssavednpcsync-1.0.0-1.21.1.jar')
 }
 

@@ -14,5 +14,18 @@
   "bookuicustomnpcsdictionary.drop.unknown.hint": "Получите этот предмет с NPC, чтобы открыть его",
   "bookuicustomnpcsdictionary.message.prefix": "[Словарь]",
   "bookuicustomnpcsdictionary.message.npc_unlocked": "NPC открыт: %s",
-  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s — открыт предмет: %s"
+  "bookuicustomnpcsdictionary.message.drop_unlocked": "%s — открыт предмет: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note": "Запись словаря",
+  "item.bookuicustomnpcsdictionary.dictionary_note.empty": "Пока не привязана к NPC",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bind_hint": "Креатив/оператор: ПКМ по NPC, чтобы привязать",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bound": "NPC: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.use_hint": "Shift + ПКМ: открыть этого NPC и его добычу",
+  "bookuicustomnpcsdictionary.message.note_not_found": "Сохранённый клон не найден для %s",
+  "bookuicustomnpcsdictionary.message.note_bound": "Запись привязана к %s",
+  "bookuicustomnpcsdictionary.message.note_unlocked": "Бестиарий открыт по записи: %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.desc": "Заметка бестиария: открывает NPC и его добычу.",
+  "item.bookuicustomnpcsdictionary.dictionary_note.after_bind": "Затем Shift + ПКМ, чтобы прочитать",
+  "item.bookuicustomnpcsdictionary.dictionary_note.any_player": "Прочитать привязанную заметку может любой игрок",
+  "item.bookuicustomnpcsdictionary.dictionary_note.advanced": "Сохранённый клон: вкладка %s, %s",
+  "item.bookuicustomnpcsdictionary.dictionary_note.bound_name": "Запись: %s"
 }

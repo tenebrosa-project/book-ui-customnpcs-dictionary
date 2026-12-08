@@ -1,4 +1,6 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.network;
+
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

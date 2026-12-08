@@ -63,6 +63,16 @@ Tabs disabled in either config are not shown by the dictionary.
 - Progress is stored per player in the `bookuicustomnpcsdictionary:dictionary_discovered`
   attachment and synced to the client as a full snapshot.
 
+## Dictionary notes
+
+A `Dictionary Note` item is available in the Tools & Utilities creative tab.
+
+- In creative mode with permission level 2+ (OP), right-click a CustomNPCs NPC to bind the note to
+  the saved clone. If no clone can be matched, the note stays empty and chat reports the failure.
+- The bound note shows the NPC name, title and a small rendered preview in its tooltip.
+- Any player can Shift + right-click while holding a bound note to unlock that NPC and all of its
+  configured drops in the bestiary at once, with one chat message.
+
 ## Building
 
 ```bash

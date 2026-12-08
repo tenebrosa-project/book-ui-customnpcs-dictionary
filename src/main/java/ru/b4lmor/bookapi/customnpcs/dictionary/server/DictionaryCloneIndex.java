@@ -1,4 +1,6 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.server;
+
+import ru.b4lmor.bookapi.customnpcs.dictionary.config.DictionaryConfig;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -16,11 +18,11 @@ import java.util.Locale;
  * the live display data (name, title, max health) against the clone files. The result is cached and
  * refreshed when the clone controller reports a save or after a short TTL.
  */
-final class DictionaryCloneIndex {
+public final class DictionaryCloneIndex {
     private static final long TTL_MS = 30_000L;
 
-    private record Ref(int tab, String id, String name, String title, int maxHealth) {
-        String key() {
+    public record Ref(int tab, String id, String name, String title, int maxHealth) {
+        public String key() {
             return tab + ":" + id;
         }
     }
@@ -32,7 +34,15 @@ final class DictionaryCloneIndex {
     private DictionaryCloneIndex() {
     }
 
-    static synchronized List<String> resolve(String name, String title, float maxHealth) {
+    public static synchronized List<String> resolve(String name, String title, float maxHealth) {
+        List<String> keys = new ArrayList<>();
+        for (Ref ref : resolveRefs(name, title, maxHealth)) {
+            keys.add(ref.key());
+        }
+        return keys;
+    }
+
+    public static synchronized List<Ref> resolveRefs(String name, String title, float maxHealth) {
         refresh();
         String wantedName = normalize(name);
         if (wantedName.isEmpty()) {
@@ -60,12 +70,17 @@ final class DictionaryCloneIndex {
             }
         }
 
-        List<Ref> result = exact.isEmpty() ? byName : exact;
-        List<String> keys = new ArrayList<>(result.size());
-        for (Ref ref : result) {
-            keys.add(ref.key());
+        return List.copyOf(exact.isEmpty() ? byName : exact);
+    }
+
+    public static synchronized Ref findByKey(String key) {
+        refresh();
+        for (Ref ref : cache) {
+            if (ref.key().equals(key)) {
+                return ref;
+            }
         }
-        return keys;
+        return null;
     }
 
     private static void refresh() {

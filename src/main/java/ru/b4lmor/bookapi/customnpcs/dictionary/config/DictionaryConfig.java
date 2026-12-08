@@ -1,4 +1,4 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 

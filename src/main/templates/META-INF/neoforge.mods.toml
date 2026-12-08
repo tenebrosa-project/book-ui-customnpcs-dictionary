@@ -78,7 +78,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="bookuiapi"
     type="required"
-    versionRange="[1.0.1,)"
+    versionRange="[1.0.2,)"
     ordering="AFTER"
     side="BOTH"
 

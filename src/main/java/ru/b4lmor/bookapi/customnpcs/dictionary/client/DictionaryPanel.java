@@ -282,7 +282,12 @@ public final class DictionaryPanel extends PagePanel {
 
             g.blitSprite(SLOT, dx, dy, CELL, CELL);
 
-            if (DictionaryClientData.isDropKnown(entry.key(), stack)) {
+            boolean dropKnown = DictionaryClientData.isDropKnown(entry.key(), stack);
+            if (dropKnown) {
+                drawDropRarityBorder(g, dx, dy, CELL, drop.chance());
+            }
+
+            if (dropKnown) {
                 g.renderItem(stack, dx + 4, dy + 4);
                 g.renderItemDecorations(font, stack, dx + 4, dy + 4);
             } else {
@@ -305,6 +310,25 @@ public final class DictionaryPanel extends PagePanel {
                 }
             }
         }
+    }
+
+    private void drawDropRarityBorder(GuiGraphics g, int x, int y, int size, double chance) {
+        int color = rarityColor(chance);
+        // 1px outline, shifted inward on bottom/right to keep the slot's original shadow pixels.
+        g.fill(x, y, x + size - 1, y + 1, color);                 // top
+        g.fill(x, y + size - 2, x + size - 1, y + size - 1, color); // bottom
+        g.fill(x, y + 1, x + 1, y + size - 2, color);             // left
+        g.fill(x + size - 2, y + 1, x + size - 1, y + size - 1, color); // right
+    }
+
+    private static int rarityColor(double chance) {
+        if (chance <= 5.0) {
+            return 0xFFD05090; // special: magenta
+        }
+        if (chance <= 10.0) {
+            return 0xFF4A9FE8; // rare: blue
+        }
+        return 0xFF8A8A8A;     // normal
     }
 
     private void renderGridCell(GuiGraphics g, DictionaryEntries.Entry entry, int x, int y, int size) {

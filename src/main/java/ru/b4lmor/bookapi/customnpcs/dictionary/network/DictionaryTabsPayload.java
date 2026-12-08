@@ -1,4 +1,6 @@
-package ru.b4lmor.bookapi.customnpcs.dictionary;
+package ru.b4lmor.bookapi.customnpcs.dictionary.network;
+
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -8,6 +10,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Server -> client: the clone tabs configured for this world. */
 public record DictionaryTabsPayload(int[] tabs) implements CustomPacketPayload {
+
     public static final Type<DictionaryTabsPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(
                     BookUICustomNPCsDictionary.MODID, "dictionary_tabs"));
