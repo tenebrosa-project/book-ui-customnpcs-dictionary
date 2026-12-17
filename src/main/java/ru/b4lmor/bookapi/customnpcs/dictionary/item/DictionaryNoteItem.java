@@ -22,7 +22,6 @@ import net.minecraft.world.level.Level;
 import noppes.npcs.entity.EntityNPCInterface;
 import ru.b4lmor.bookapi.customnpcs.dictionary.server.DictionaryService;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -97,12 +96,17 @@ public class DictionaryNoteItem extends Item {
         if (data == null) {
             return super.getName(stack);
         }
-        return Component.translatable("item.bookuicustomnpcsdictionary.dictionary_note.bound_name", data.name());
+        // Name first. Fall back to the default item name only when the note is unbound.
+        return Component.literal(data.name());
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         NoteData data = read(stack);
+        // Title right after the item name (before "Read to add..." / description).
+        if (data != null && data.title() != null && !data.title().isBlank()) {
+            lines.add(Component.literal(data.title()).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+        }
         lines.add(Component.translatable("item.bookuicustomnpcsdictionary.dictionary_note.desc")
                 .withStyle(ChatFormatting.GRAY));
         if (data == null) {
@@ -113,9 +117,6 @@ public class DictionaryNoteItem extends Item {
             lines.add(Component.translatable("item.bookuicustomnpcsdictionary.dictionary_note.after_bind")
                     .withStyle(ChatFormatting.DARK_GRAY));
             return;
-        }
-        if (data.title() != null && !data.title().isBlank()) {
-            lines.add(Component.literal(data.title()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
         lines.add(Component.translatable("item.bookuicustomnpcsdictionary.dictionary_note.use_hint")
                 .withStyle(ChatFormatting.GREEN));

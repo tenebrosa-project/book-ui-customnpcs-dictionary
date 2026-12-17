@@ -1,9 +1,9 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.server;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -11,12 +11,15 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.api.event.NpcEvent;
 import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.controllers.ServerCloneController;
 import noppes.npcs.entity.EntityNPCInterface;
+import ru.b4lmor.bookapi.customnpcs.dictionary.api.DictionaryDropUnlockedEvent;
+import ru.b4lmor.bookapi.customnpcs.dictionary.category.CategoryDef;
 import ru.b4lmor.bookapi.customnpcs.dictionary.config.DictionaryConfig;
 import ru.b4lmor.bookapi.customnpcs.dictionary.item.DictionaryNoteItem;
 import ru.b4lmor.bookapi.customnpcs.dictionary.network.DictionarySyncPayload;
@@ -25,10 +28,8 @@ import ru.b4lmor.bookapi.customnpcs.dictionary.network.DictionaryTabsPayload;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Server-side dictionary logic. A record becomes visible only after a player kills a matching
@@ -64,10 +65,26 @@ public final class DictionaryService {
             return;
         }
 
-        boolean newNpc = false;
-        Set<Item> newDrops = new LinkedHashSet<>();
+        boolean changed = false;
+        boolean anyNewNpc = false;
+        List<DictionaryDropUnlockedEvent> events = new ArrayList<>();
         for (String key : keys) {
-            newNpc |= markNpc(killer, key);
+            CategoryDef category = CategoryService.categoryOf(key);
+            boolean categoryDoneBefore = category != null && CategoryService.isCategoryCompleted(killer, category);
+
+            boolean mobWasKnown = isNpcKnown(killer, key);
+            boolean mobFirstUnlock = markNpc(killer, key);
+            addKill(killer, key);
+            changed |= mobFirstUnlock;
+            anyNewNpc |= mobFirstUnlock;
+
+            if (mobFirstUnlock) {
+                killer.sendSystemMessage(Component.empty()
+                        .append(prefix())
+                        .append(Component.translatable("bookuicustomnpcsdictionary.message.npc_unlocked", name)
+                                .withStyle(ChatFormatting.GRAY)));
+            }
+
             IItemStack[] dropped = event.droppedItems;
             if (dropped == null) {
                 continue;
@@ -80,28 +97,28 @@ public final class DictionaryService {
                 if (stack.isEmpty()) {
                     continue;
                 }
-                if (markDrop(killer, key, stack.getItem())) {
-                    newDrops.add(stack.getItem());
+                if (!markDrop(killer, key, stack.getItem())) {
+                    continue;
                 }
+                changed = true;
+
+                boolean categoryCompleted = category != null && !categoryDoneBefore
+                        && CategoryService.isCategoryCompleted(killer, category);
+                float chance = dropChance(killer, key, stack);
+                events.add(new DictionaryDropUnlockedEvent(killer, key, tabOf(key), cloneIdOf(key), name, title,
+                        stack, chance, mobFirstUnlock && !mobWasKnown, categoryCompleted, category));
+                killer.sendSystemMessage(Component.empty()
+                        .append(prefix())
+                        .append(Component.translatable("bookuicustomnpcsdictionary.message.drop_unlocked",
+                                name, stack.getDisplayName().getString()).withStyle(ChatFormatting.GRAY)));
             }
         }
 
-        if (newNpc) {
-            killer.sendSystemMessage(Component.empty()
-                    .append(prefix())
-                    .append(Component.translatable("bookuicustomnpcsdictionary.message.npc_unlocked", name)
-                            .withStyle(ChatFormatting.GRAY)));
-        }
-        for (Item item : newDrops) {
-            String itemName = new ItemStack(item).getDisplayName().getString();
-            killer.sendSystemMessage(Component.empty()
-                    .append(prefix())
-                    .append(Component.translatable("bookuicustomnpcsdictionary.message.drop_unlocked",
-                            name, itemName).withStyle(ChatFormatting.GRAY)));
-        }
-
-        if (newNpc || !newDrops.isEmpty()) {
+        if (changed) {
             sync(killer);
+        }
+        for (DictionaryDropUnlockedEvent dropEvent : events) {
+            NeoForge.EVENT_BUS.post(dropEvent);
         }
     }
 
@@ -137,9 +154,17 @@ public final class DictionaryService {
         return null;
     }
 
+    private static boolean isNpcKnown(ServerPlayer player, String key) {
+        return player.getData(DictionaryAttachments.DISCOVERED.get()).containsKey(key);
+    }
+
     private static boolean markNpc(ServerPlayer player, String key) {
         return player.getData(DictionaryAttachments.DISCOVERED.get())
                 .putIfAbsent(key, new HashSet<>()) == null;
+    }
+
+    private static void addKill(ServerPlayer player, String key) {
+        player.getData(DictionaryAttachments.KILLS.get()).merge(key, 1, Integer::sum);
     }
 
     private static boolean markDrop(ServerPlayer player, String key, Item item) {
@@ -147,6 +172,34 @@ public final class DictionaryService {
         return player.getData(DictionaryAttachments.DISCOVERED.get())
                 .computeIfAbsent(key, ignored -> new HashSet<>())
                 .add(id);
+    }
+
+    private static int tabOf(String key) {
+        int sep = key.indexOf(':');
+        if (sep <= 0) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(key.substring(0, sep));
+        } catch (NumberFormatException ex) {
+            return 0;
+        }
+    }
+
+    private static String cloneIdOf(String key) {
+        int sep = key.indexOf(':');
+        return sep >= 0 && sep + 1 < key.length() ? key.substring(sep + 1) : key;
+    }
+
+    private static float dropChance(ServerPlayer player, String key, ItemStack stack) {
+        List<DropDef> defs = configuredDrops(player, tabOf(key), cloneIdOf(key));
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        for (DropDef def : defs) {
+            if (def.id().equals(id)) {
+                return def.chance();
+            }
+        }
+        return -1f;
     }
 
     public static void syncTabs(ServerPlayer player) {
@@ -158,6 +211,8 @@ public final class DictionaryService {
         player.getData(DictionaryAttachments.DISCOVERED.get())
                 .forEach((key, items) -> copy.put(key, new ArrayList<>(items)));
         PacketDistributor.sendToPlayer(player, new DictionarySyncPayload(copy));
+        // Categories depend on what the player has discovered ("visible after a kill"), so they travel with it.
+        CategoryService.sendTo(player);
     }
 
     /** Binds a dictionary note to the saved clone matching the targeted NPC (creative OP only). */
@@ -194,7 +249,7 @@ public final class DictionaryService {
         String name = ref != null ? ref.name() : (fallbackName == null || fallbackName.isBlank() ? cloneId : fallbackName);
 
         boolean changed = markNpc(player, key);
-        for (ResourceLocation dropId : configuredDrops(player, tab, cloneId)) {
+        for (ResourceLocation dropId : configuredDropIds(player, tab, cloneId)) {
             if (player.getData(DictionaryAttachments.DISCOVERED.get())
                     .computeIfAbsent(key, ignored -> new HashSet<>())
                     .add(dropId)) {
@@ -232,7 +287,24 @@ public final class DictionaryService {
         return copy;
     }
 
-    private static List<ResourceLocation> configuredDrops(ServerPlayer player, int tab, String cloneId) {
+    static List<ResourceLocation> configuredDropIds(ServerPlayer player, String key) {
+        return configuredDropIds(player, tabOf(key), cloneIdOf(key));
+    }
+
+    private static List<ResourceLocation> configuredDropIds(ServerPlayer player, int tab, String cloneId) {
+        List<ResourceLocation> ids = new ArrayList<>();
+        for (DropDef drop : configuredDrops(player, tab, cloneId)) {
+            if (!ids.contains(drop.id())) {
+                ids.add(drop.id());
+            }
+        }
+        return ids;
+    }
+
+    private record DropDef(ResourceLocation id, float chance) {
+    }
+
+    private static List<DropDef> configuredDrops(ServerPlayer player, int tab, String cloneId) {
         ServerCloneController controller = ServerCloneController.Instance;
         if (controller == null) {
             return List.of();
@@ -241,18 +313,22 @@ public final class DictionaryService {
         if (tag == null) {
             return List.of();
         }
-        List<ResourceLocation> ids = new ArrayList<>();
+        Map<Integer, Float> chances = new HashMap<>();
+        for (Tag entry : tag.getList("DropChance", Tag.TAG_COMPOUND)) {
+            CompoundTag chanceTag = (CompoundTag) entry;
+            chances.put(chanceTag.getInt("Slot"), chanceTag.getFloat("Integer"));
+        }
+        List<DropDef> drops = new ArrayList<>();
         for (Tag entry : tag.getList("NpcInv", Tag.TAG_COMPOUND)) {
             CompoundTag itemTag = (CompoundTag) entry;
             ItemStack stack = ItemStack.parseOptional(player.registryAccess(), itemTag);
             if (stack.isEmpty()) {
                 continue;
             }
-            ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-            if (!ids.contains(id)) {
-                ids.add(id);
-            }
+            int slot = itemTag.contains("Slot", Tag.TAG_BYTE) ? (itemTag.getByte("Slot") & 0xFF) : itemTag.getInt("Slot");
+            float chance = Math.max(0f, Math.min(100f, chances.getOrDefault(slot, 100f)));
+            drops.add(new DropDef(BuiltInRegistries.ITEM.getKey(stack.getItem()), chance));
         }
-        return ids;
+        return drops;
     }
 }

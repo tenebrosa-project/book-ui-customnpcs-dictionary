@@ -14,6 +14,8 @@ until that exact item actually drops from the NPC for that player.
 - 3D entity preview, name, title, health and experience for discovered NPCs.
 - Per-player, persistent discovery progress (survives death, stored as a player attachment).
 - Drop list with item tooltips and drop chances, gated per item.
+- Bestiary categories: an avatar + name on the main page, and a pannable graph of mob cards joined by
+  animated, configurable threads.
 - English and Russian translations.
 
 ## Requirements
@@ -72,6 +74,32 @@ A `Dictionary Note` item is available in the Tools & Utilities creative tab.
 - The bound note shows the NPC name, title and a small rendered preview in its tooltip.
 - Any player can Shift + right-click while holding a bound note to unlock that NPC and all of its
   configured drops in the bestiary at once, with one chat message.
+
+## Categories
+
+The main page of the book is a list of categories (icon + name); opening one shows its mobs as a
+"tree" of model cards connected by gently waving threads. Drag with the left mouse button to pan;
+click a card to open it, and the back button returns to the category. A category can have its own
+background (flat color or texture) and an optional parallax effect.
+
+Categories are configured in game by an operator (`editPermissionLevel`). There is no admin UI on
+the server console and nothing is hardcoded:
+
+1. On the main page press the **book** icon (OP only) to open **All mobs**, then pick a mob.
+2. **Gear → Category**: choose an existing category, **New category...** (name, icon, visibility,
+   parallax) or **Remove from category**. A mob belongs to at most one category and lands in the
+   first free top-left spot of the graph; cards can never overlap.
+3. Inside a category, the **gear** opens its settings: name / icon / visibility / parallax,
+   **Background**, **Link lines** (color, width, dash / gap, wave height / length / speed),
+   **Arrange cards and links**, **Add NPC**, and delete.
+4. In layout mode, drag a card to move it (red outline = occupied, the server refuses the move),
+   click two cards to create or remove a link, right-click a card to remove it, and press **OK** to
+   leave.
+
+Visibility is either **always**, or **after killing a mob of the category** (any mob of it in the
+player's dictionary, including notes). Operators always see every category. While the world has no
+categories at all, everyone keeps the old flat list of all mobs, so updating changes nothing.
+Categories are stored per world in `<world>/bookuicustomnpcsdictionary/categories.json`.
 
 ## Building
 

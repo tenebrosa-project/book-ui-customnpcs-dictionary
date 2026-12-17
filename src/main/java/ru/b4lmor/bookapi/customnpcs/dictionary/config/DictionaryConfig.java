@@ -11,6 +11,7 @@ public final class DictionaryConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<List<? extends Integer>> TABS;
+    public static final ModConfigSpec.IntValue EDIT_PERMISSION_LEVEL;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -19,10 +20,18 @@ public final class DictionaryConfig {
                 "The same tabs must be allowed by customnpcssavednpcsync-server.toml (allowedTabs).")
                 .defineList("tabs", List.of(1, 2, 3),
                         o -> o instanceof Integer tab && tab >= 1 && tab <= 9);
+        EDIT_PERMISSION_LEVEL = b.comment(
+                "Permission level required to edit the info (location, description, lore) of an entry.",
+                "2 = operators (gamemasters).")
+                .defineInRange("editPermissionLevel", 2, 0, 4);
         SPEC = b.build();
     }
 
     private DictionaryConfig() {
+    }
+
+    public static int editPermissionLevel() {
+        return SPEC.isLoaded() ? EDIT_PERMISSION_LEVEL.get() : 2;
     }
 
     public static int[] tabs() {

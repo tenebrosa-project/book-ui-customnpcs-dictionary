@@ -1,12 +1,17 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.client;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import ru.b4lmor.customnpcs.npcsync.client.ClientCloneCache;
 import ru.b4lmor.customnpcs.npcsync.data.CloneSummary;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Loads the saved clones of the server-configured tabs from the sync addon and exposes them as
@@ -104,6 +109,37 @@ public final class DictionaryEntries {
         int known = 0;
         for (Entry entry : entries) {
             if (entry.known()) {
+                known++;
+            }
+        }
+        return known;
+    }
+
+    /** Distinct configured drop items for the entry. */
+    public static List<ItemStack> configuredDrops(Entry entry) {
+        List<ItemStack> drops = new ArrayList<>();
+        Set<ResourceLocation> seen = new LinkedHashSet<>();
+        for (CloneSummary.Drop drop : entry.summary().drops()) {
+            ItemStack stack = drop.stack();
+            if (stack.isEmpty()) {
+                continue;
+            }
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (seen.add(id)) {
+                drops.add(stack);
+            }
+        }
+        return drops;
+    }
+
+    public static int totalDropCount(Entry entry) {
+        return configuredDrops(entry).size();
+    }
+
+    public static int knownDropCount(Entry entry) {
+        int known = 0;
+        for (ItemStack stack : configuredDrops(entry)) {
+            if (DictionaryClientData.isDropKnown(entry.key(), stack)) {
                 known++;
             }
         }

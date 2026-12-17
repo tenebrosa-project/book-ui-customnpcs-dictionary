@@ -1,12 +1,11 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.server;
 
-import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
-
 import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -30,6 +29,14 @@ public final class DictionaryAttachments {
             ATTACHMENTS.register("dictionary_discovered", () ->
                     AttachmentType.<Map<String, Set<ResourceLocation>>>builder(() -> new HashMap<>())
                             .serialize(mapCodec(setCodec(ResourceLocation.CODEC)))
+                            .copyOnDeath()
+                            .build());
+
+    /** Per-player kill counter of every dictionary entry (key {@code tab:cloneId}); feeds the KILLS lore condition. */
+    public static final Supplier<AttachmentType<Map<String, Integer>>> KILLS =
+            ATTACHMENTS.register("dictionary_kills", () ->
+                    AttachmentType.<Map<String, Integer>>builder(() -> new HashMap<>())
+                            .serialize(mapCodec(Codec.INT))
                             .copyOnDeath()
                             .build());
 
