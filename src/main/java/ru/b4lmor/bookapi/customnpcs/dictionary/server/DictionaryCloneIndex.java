@@ -1,10 +1,9 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.server;
 
-import ru.b4lmor.bookapi.customnpcs.dictionary.config.DictionaryConfig;
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import noppes.npcs.controllers.ServerCloneController;
+import ru.b4lmor.bookapi.customnpcs.dictionary.config.DictionaryConfig;
 
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -1,12 +1,11 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.network;
 
-import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
-
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 import java.util.List;
 import java.util.Map;

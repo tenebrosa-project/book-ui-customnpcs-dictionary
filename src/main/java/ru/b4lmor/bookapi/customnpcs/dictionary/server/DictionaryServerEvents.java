@@ -1,11 +1,10 @@
 package ru.b4lmor.bookapi.customnpcs.dictionary.server;
 
-import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
-
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import ru.b4lmor.bookapi.customnpcs.dictionary.BookUICustomNPCsDictionary;
 
 @EventBusSubscriber(modid = BookUICustomNPCsDictionary.MODID)
 public final class DictionaryServerEvents {
