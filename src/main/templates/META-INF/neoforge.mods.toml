@@ -31,11 +31,10 @@ authors="b4lmor"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-A CustomNPCs bestiary for the Book UI inventory panel.
+An in-game CustomNPCs bestiary for the Book UI inventory book.
 
-Every NPC starts hidden behind a question mark. Kill one of the saved clones from tabs
-1-3 to unlock its entry, and each drop is revealed only after that item actually
-dropped for you.
+Browse saved NPCs by categories, unlock mob entries by killing them, and reveal drops only when they actually drop.
+Includes mob cards (model, stats, drops, info), admin editing tools, and a Lost Page item for manual unlocks.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
