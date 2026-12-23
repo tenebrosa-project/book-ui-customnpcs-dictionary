@@ -1,11 +1,22 @@
 # Changelog
 
-## 1.0.0 - 2026-12-20
+All notable changes to Book UI CustomNPCs Dictionary will be documented in this file.
 
-Initial release.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Version-only suffixes (like `-1.21.1`) are the Minecraft
+version on the jar file, not part of the semver version.
+
+## [Unreleased]
+
+### Documentation
+
+- Standardized `README.md` and `CHANGELOG.md` to the workspace documentation format.
+
+## [1.0.0] - 2026-12-20
 
 ### Added
 
+- Initial release.
 - In-game CustomNPCs bestiary page integrated into Book UI.
 - Category view with icons, mob-card graph, customizable connection lines, drag-to-pan, and mouse-wheel zoom.
 - Mob detail cards with 3D model preview, name/title, health, XP, drops, drop chances, and an **Info** tab.
